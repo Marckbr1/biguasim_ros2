@@ -253,6 +253,7 @@ class DynamicsEncoder(SensorPublisher):
         msg = self.message_type()
         msg.header.frame_id = self.socket
         msg.child_frame_id = 'odom'
+        sensor_data = list(np.asarray(sensor_data).ravel())
         if len(sensor_data) == 18:
             sensor_data.append(-100)  # Should error out if mistakenly used as a quaternion
         elif len(sensor_data) != 19:

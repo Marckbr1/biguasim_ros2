@@ -28,7 +28,7 @@ class OdomBridgeNode(Node):
         super().__init__("odom_bridge_node")
 
         self.declare_parameter(
-            "input_topic", "/biguasim/rov0_id0/DynamicsSensor/Odom")
+            "input_topic", "/biguasim/auv1_id0/DynamicsSensor/Odom")
         self.declare_parameter("pose_topic", "/pose_gt")
         self.declare_parameter("cmd_vel_topic", "/cmd_vel")
         self.declare_parameter("publish_pose", True)

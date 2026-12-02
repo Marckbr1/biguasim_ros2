@@ -1,0 +1,46 @@
+# Escenario: un solo drone DJI Matrice con IMU, Odom (DynamicsSensor) y GT (PoseSensor).
+#
+#   ros2 launch biguasim_bringup drone.launch.py
+#
+# Topicos (namespace /biguasim, agente uav0 -> uav0_id0):
+#   /biguasim/uav0_id0/IMUSensor              sensor_msgs/Imu     (con ruido)
+#   /biguasim/uav0_id0/DynamicsSensor/Odom    nav_msgs/Odometry   (estado exacto del simulador)
+#   /biguasim/uav0_id0/DynamicsSensor/IMU     sensor_msgs/Imu     (IMU exacta, sin ruido)
+#   /biguasim/uav0_id0/PoseSensor             geometry_msgs/PoseWithCovarianceStamped (ground truth)
+# Control:
+#   /biguasim/uav0_id0/command_control        std_msgs/Float64MultiArray
+#   cmd_vel_yaw = [vx, vy, vz, dyaw_deg]  (velocidad en marco mundo; dyaw desplaza el rumbo mantenido)
+#   Con [0,0,0,0] el drone se mantiene en hover.
+/**:
+  ros__parameters:
+    biguasim_scenario:
+      package_name: SkyDive
+      world: Pier-Harbor
+      main_agent: uav0
+      ticks_per_sec: 30
+      frames_per_sec: 180
+      octree_min: 0.1
+      octree_max: 5
+      agents:
+        - agent_name: uav0
+          agent_type: DjiMatrice
+          publish_commands: false
+          control_abstraction: 'cmd_vel_yaw'
+          dynamics:
+            batch_size: 1
+          location: [10, -301, 5]
+          rotation: [0, 0, 0]
+          sensors:
+            - sensor_type: DynamicsSensor
+              ros_publish: true
+              configuration:
+                UseCOM: true
+                UseRPY: false
+            - sensor_type: IMUSensor
+              ros_publish: true
+              configuration:
+                AccelSigma: 0.02
+                AngVelSigma: 0.005
+                ReturnBias: false
+            - sensor_type: PoseSensor
+              ros_publish: true

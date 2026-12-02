@@ -192,12 +192,25 @@ class BiguaSimInterface():
 
         return sensors
 
+    def _sensor_data(self, state: dict, agent_name: str, sensor_name: str, idx: int):
+        """Pick one sensor reading out of BiguaSim's state, whose layout depends on
+        the scenario (see BiguaSimEnvironment.step):
+          - several agents:            state[agent][sensor][batch_index]
+          - one agent, batch_size > 1: state[sensor][batch_index]
+          - one agent, batch_size = 1: state[sensor]
+        """
+        if len(self.command) > 1:
+            return state[agent_name][sensor_name][idx]
+        if self.env._dynamics_dict[agent_name].batch_size > 1:
+            return state[sensor_name][idx]
+        return state[sensor_name]
+
     def publish_sensor_data(self, state: dict):
         self._state = state.copy()
         for sensor in self.sensors:
             try:
                 agent_name, idx = sensor.agent_name.split('_id')
-                msg = sensor.encode(state[agent_name][int(idx)][sensor.state_name])
+                msg = sensor.encode(self._sensor_data(state, agent_name, sensor.state_name, int(idx)))
 
                 if self.system_time:
                     msg.header.stamp = self.node.get_clock().now().to_msg()
@@ -206,9 +219,14 @@ class BiguaSimInterface():
                     msg.header.stamp.nanosec = int((state['t'] - msg.header.stamp.sec) * 1e9)
 
                 sensor.publisher.publish(msg)
-            except KeyError:
+            except (KeyError, IndexError) as e:
                 # Sensor data not available this tick (e.g. rate-limited sensor).
-                pass
+                # Warn once per sensor so a layout mismatch is not silent.
+                if not getattr(sensor, '_missing_warned', False):
+                    sensor._missing_warned = True
+                    self.node.get_logger().warn(
+                        f"No data for {sensor.agent_name}/{sensor.name} in state "
+                        f"({type(e).__name__}: {e}); will keep trying silently.")
             except Exception as e:
                 print(f"Error processing sensor: {sensor.name}, type: {sensor.type}, error: {str(e)}")
 

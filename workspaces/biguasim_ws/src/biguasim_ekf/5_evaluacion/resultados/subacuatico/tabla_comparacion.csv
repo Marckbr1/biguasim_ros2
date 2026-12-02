@@ -1,0 +1,65 @@
+dominio,filtro,condicion,metrica,media,desv_std,n_corridas
+subacuatico,EKF 2D original,con_ruido,ATE RMSE 3D [m],7.319626056349051,3.2755493258665473,20
+subacuatico,EKF 2D original,con_ruido,RMSE XY [m],6.377124343504201,3.802471674706807,20
+subacuatico,EKF 2D original,con_ruido,RMSE Z [m],3.0297926103130033,4.440892098500626e-16,20
+subacuatico,EKF 2D original,con_ruido,Error final 3D [m],8.288788161079651,4.124961541815272,20
+subacuatico,EKF 2D original,con_ruido,Error max 3D [m],11.910184542038687,5.4681617397244695,20
+subacuatico,EKF 2D original,con_ruido,Deriva XY [% dist],10.381071930664515,7.159204350501866,20
+subacuatico,EKF 2D original,con_ruido,RMSE yaw [grados],66.91436198952003,39.75575037879364,20
+subacuatico,EKF 2D original,con_ruido,Costo [us/tick],5.547750684854692,0.047755871040990674,20
+subacuatico,EKF 2D adaptado,con_ruido,ATE RMSE 3D [m],0.16054391048896116,0.029478511277229592,20
+subacuatico,EKF 2D adaptado,con_ruido,RMSE XY [m],0.11924575531833034,0.037928355229055195,20
+subacuatico,EKF 2D adaptado,con_ruido,RMSE Z [m],0.10480663533007381,0.0008880997566431497,20
+subacuatico,EKF 2D adaptado,con_ruido,Error final 3D [m],0.19606172565507957,0.07020336908775311,20
+subacuatico,EKF 2D adaptado,con_ruido,Error max 3D [m],0.31425284627483896,0.03473738992522311,20
+subacuatico,EKF 2D adaptado,con_ruido,Deriva XY [% dist],0.24685317462030096,0.12107837712442995,20
+subacuatico,EKF 2D adaptado,con_ruido,RMSE yaw [grados],0.4743654708444967,0.26358895603976495,20
+subacuatico,EKF 2D adaptado,con_ruido,Costo [us/tick],20.90356569694422,0.2250966027967621,20
+subacuatico,EKF 3D original,con_ruido,ATE RMSE 3D [m],32.54587775815786,0.11118751176045866,20
+subacuatico,EKF 3D original,con_ruido,RMSE XY [m],31.559902426010787,0.1048401050802635,20
+subacuatico,EKF 3D original,con_ruido,RMSE Z [m],7.949725120043044,0.09979799861624787,20
+subacuatico,EKF 3D original,con_ruido,Error final 3D [m],55.46821798897897,0.17398673615234259,20
+subacuatico,EKF 3D original,con_ruido,Error max 3D [m],56.13197528956207,0.16873644244611113,20
+subacuatico,EKF 3D original,con_ruido,Deriva XY [% dist],81.23522730688182,0.25374895428932165,20
+subacuatico,EKF 3D original,con_ruido,RMSE yaw [grados],108.39409100079429,0.0,20
+subacuatico,EKF 3D original,con_ruido,Costo [us/tick],30.90360121211482,0.23735628707190587,20
+subacuatico,ESKF 3D adaptado,con_ruido,ATE RMSE 3D [m],0.14794709115299973,0.03508769412891408,20
+subacuatico,ESKF 3D adaptado,con_ruido,RMSE XY [m],0.11296880633999276,0.04277685506943571,20
+subacuatico,ESKF 3D adaptado,con_ruido,RMSE Z [m],0.09233847312527896,0.0011330954487957488,20
+subacuatico,ESKF 3D adaptado,con_ruido,Error final 3D [m],0.17734416020567131,0.08373884200589646,20
+subacuatico,ESKF 3D adaptado,con_ruido,Error max 3D [m],0.2300207310255315,0.06077685303239735,20
+subacuatico,ESKF 3D adaptado,con_ruido,Deriva XY [% dist],0.22603884679682268,0.1461112290170573,20
+subacuatico,ESKF 3D adaptado,con_ruido,RMSE yaw [grados],0.15062834112938256,0.014497767259336332,20
+subacuatico,ESKF 3D adaptado,con_ruido,Costo [us/tick],70.2909808181699,0.45982218586767437,20
+subacuatico,EKF 2D original,sin_ruido,ATE RMSE 3D [m],4.202789945595387,,1
+subacuatico,EKF 2D original,sin_ruido,RMSE XY [m],2.912696356520945,,1
+subacuatico,EKF 2D original,sin_ruido,RMSE Z [m],3.0297926103130037,,1
+subacuatico,EKF 2D original,sin_ruido,Error final 3D [m],6.11947580983824,,1
+subacuatico,EKF 2D original,sin_ruido,Error max 3D [m],6.842553118859135,,1
+subacuatico,EKF 2D original,sin_ruido,Deriva XY [% dist],6.9943914256066755,,1
+subacuatico,EKF 2D original,sin_ruido,RMSE yaw [grados],27.321579365468278,,1
+subacuatico,EKF 2D original,sin_ruido,Costo [us/tick],5.388189575707215,,1
+subacuatico,EKF 2D adaptado,sin_ruido,ATE RMSE 3D [m],0.09911282983740718,,1
+subacuatico,EKF 2D adaptado,sin_ruido,RMSE XY [m],0.03666510330407907,,1
+subacuatico,EKF 2D adaptado,sin_ruido,RMSE Z [m],0.09208161183471997,,1
+subacuatico,EKF 2D adaptado,sin_ruido,Error final 3D [m],0.09031104572701544,,1
+subacuatico,EKF 2D adaptado,sin_ruido,Error max 3D [m],0.10672218896943847,,1
+subacuatico,EKF 2D adaptado,sin_ruido,Deriva XY [% dist],0.0557784301415945,,1
+subacuatico,EKF 2D adaptado,sin_ruido,RMSE yaw [grados],0.11573661250212904,,1
+subacuatico,EKF 2D adaptado,sin_ruido,Costo [us/tick],20.472858181826517,,1
+subacuatico,EKF 3D original,sin_ruido,ATE RMSE 3D [m],32.53189052522173,,1
+subacuatico,EKF 3D original,sin_ruido,RMSE XY [m],31.54690072984035,,1
+subacuatico,EKF 3D original,sin_ruido,RMSE Z [m],7.9446180201825785,,1
+subacuatico,EKF 3D original,sin_ruido,Error final 3D [m],55.422912669896185,,1
+subacuatico,EKF 3D original,sin_ruido,Error max 3D [m],56.09004245670565,,1
+subacuatico,EKF 3D original,sin_ruido,Deriva XY [% dist],81.1706248125216,,1
+subacuatico,EKF 3D original,sin_ruido,RMSE yaw [grados],108.39409100079429,,1
+subacuatico,EKF 3D original,sin_ruido,Costo [us/tick],30.82646690899944,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,ATE RMSE 3D [m],0.09970123970619456,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,RMSE XY [m],0.0392167880053001,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,RMSE Z [m],0.09166450096683784,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,Error final 3D [m],0.0989038201247254,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,Error max 3D [m],0.10121045828600905,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,Deriva XY [% dist],0.08273528571363187,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,RMSE yaw [grados],0.08469069989062537,,1
+subacuatico,ESKF 3D adaptado,sin_ruido,Costo [us/tick],69.53658739406488,,1

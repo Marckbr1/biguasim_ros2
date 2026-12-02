@@ -41,7 +41,7 @@ class SonarBridgeNode(Node):
     def __init__(self):
         super().__init__("sonar_bridge_node")
 
-        self.declare_parameter("input_topic", "/biguasim/rov0_id0/ImagingSonar")
+        self.declare_parameter("input_topic", "/biguasim/auv1_id0/ImagingSonar")
         self.declare_parameter("output_topic", "/son")
         self.declare_parameter("output_frame_id", "son")
         # which sub-image of ImagingSonar to render: "raw_image" or "intensity"

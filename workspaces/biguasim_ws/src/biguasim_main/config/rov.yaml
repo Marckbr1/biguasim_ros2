@@ -1,0 +1,79 @@
+# Escenario: un solo BlueROV2 con IMU, DVL, Odom (DynamicsSensor) y GT (PoseSensor).
+# Sonar preparado pero desactivado (ver bloque comentado al final de sensors).
+#
+#   ros2 launch biguasim_bringup rov.launch.py
+#
+# Topicos (namespace /biguasim, agente rov0 -> rov0_id0):
+#   /biguasim/rov0_id0/IMUSensor              sensor_msgs/Imu                         (con ruido)
+#   /biguasim/rov0_id0/DVLSensor/Velocity     geometry_msgs/TwistWithCovarianceStamped (con ruido)
+#   /biguasim/rov0_id0/DVLSensor/Range        biguasim_interfaces/DVLSensorRange
+#   /biguasim/rov0_id0/DynamicsSensor/Odom    nav_msgs/Odometry   (estado exacto del simulador)
+#   /biguasim/rov0_id0/DynamicsSensor/IMU     sensor_msgs/Imu     (IMU exacta, sin ruido)
+#   /biguasim/rov0_id0/PoseSensor             geometry_msgs/PoseWithCovarianceStamped (ground truth)
+# Control:
+#   /biguasim/rov0_id0/command_control        std_msgs/Float64MultiArray
+#   cmd_vel_yaw = [vx, vy, vz, dyaw_deg]  (velocidad en marco mundo; dyaw desplaza el rumbo mantenido)
+/**:
+  ros__parameters:
+    biguasim_scenario:
+      package_name: SkyDive
+      world: Pier-Harbor
+      main_agent: rov0
+      ticks_per_sec: 30
+      frames_per_sec: 180
+      octree_min: 0.1
+      octree_max: 5
+      agents:
+        - agent_name: rov0
+          agent_type: BlueROV2
+          publish_commands: false
+          control_abstraction: 'cmd_vel_yaw'
+          dynamics:
+            batch_size: 1
+          location: [10, -301, -2]
+          rotation: [0, 0, 0]
+          sensors:
+            # DynamicsSensor: obligatorio (la dinamica Python lo usa). Publica Odom + IMU exactas.
+            - sensor_type: DynamicsSensor
+              ros_publish: true
+              configuration:
+                UseCOM: true
+                UseRPY: false
+            - sensor_type: IMUSensor
+              socket: COM
+              ros_publish: true
+              configuration:
+                AccelSigma: 0.02
+                AngVelSigma: 0.005
+                ReturnBias: false
+            - sensor_type: DVLSensor
+              socket: COM
+              ros_publish: true
+              configuration:
+                Elevation: 22.5
+                VelSigma: 0.02
+                ReturnRange: true
+                MaxRange: 50
+                RangeSigma: 0.1
+            - sensor_type: PoseSensor
+              socket: COM
+              ros_publish: true
+            # --- Sonar (desactivado por ahora). Descomentar para activarlo: ---
+            # - sensor_type: ImagingSonar
+            #   socket: SonarSocket
+            #   Hz: 5
+            #   ros_publish: true
+            #   configuration:
+            #     RangeBins: 256
+            #     AzimuthBins: 128
+            #     RangeMin: 0.5
+            #     RangeMax: 40
+            #     InitOctreeRange: 50
+            #     Elevation: 20
+            #     Azimuth: 120
+            #     AzimuthStreaks: -1
+            #     ScaleNoise: true
+            #     AddSigma: 0.15
+            #     MultSigma: 0.2
+            #     RangeSigma: 0.0
+            #     MultiPath: true

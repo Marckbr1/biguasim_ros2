@@ -6,9 +6,9 @@ arrival rate of each, and prints a status table every `report_period`
 seconds:
 
     topic                                            type                 msgs   rate    last    status
-    /biguasim/rov0_id0/DynamicsSensor/Odom           nav_msgs/Odometry    1240   30.1Hz  0.03s   OK
-    /biguasim/rov0_id0/ImagingSonar                  .../ImagingSonar      207   5.0Hz   0.19s   OK
-    /biguasim/rov0_id0/IMUSensor                     sensor_msgs/Imu         0   --      --      SILENT
+    /biguasim/auv0_id0/DynamicsSensor/Odom           nav_msgs/Odometry    1240   30.1Hz  0.03s   OK
+    /biguasim/auv0_id0/ImagingSonar                  .../ImagingSonar      207   5.0Hz   0.19s   OK
+    /biguasim/auv0_id0/IMUSensor                     sensor_msgs/Imu         0   --      --      SILENT
     ...
     -> 6/7 sensors OK
 
@@ -19,7 +19,7 @@ Parameters
 ----------
 sensors : string[]
     One entry per topic, "topic|type|expected_hz", e.g.
-    "/biguasim/rov0_id0/IMUSensor|sensor_msgs/msg/Imu|30". `type` accepts
+    "/biguasim/auv0_id0/IMUSensor|sensor_msgs/msg/Imu|30". `type` accepts
     "pkg/msg/Type" or "pkg/Type". `expected_hz` may be 0 (rate not checked).
 report_period : float   seconds between status tables (default 2.0)
 window : float          sliding window for the rate estimate, seconds (default 5.0)
@@ -39,14 +39,16 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy, DurabilityPo
 from rosidl_runtime_py.utilities import get_message
 
 
+# Matches biguasim_main/config/config.yaml (agents auv0 x5 batch, auv1 with sonar).
 DEFAULT_SENSORS = [
-    "/biguasim/rov0_id0/DynamicsSensor/Odom|nav_msgs/msg/Odometry|30",
-    "/biguasim/rov0_id0/ImagingSonar|biguasim_interfaces/msg/ImagingSonar|5",
-    "/biguasim/rov0_id0/IMUSensor|sensor_msgs/msg/Imu|30",
-    "/biguasim/rov0_id0/DVLSensor/Velocity|geometry_msgs/msg/TwistWithCovarianceStamped|5",
-    "/biguasim/rov0_id0/DVLSensor/Range|biguasim_interfaces/msg/DVLSensorRange|5",
-    "/biguasim/rov0_id0/DepthSensor|geometry_msgs/msg/PoseWithCovarianceStamped|30",
-    "/biguasim/rov0_id0/MagnetometerSensor|sensor_msgs/msg/MagneticField|30",
+    "/biguasim/auv0_id0/DynamicsSensor/Odom|nav_msgs/msg/Odometry|30",
+    "/biguasim/auv0_id0/DynamicsSensor/IMU|sensor_msgs/msg/Imu|30",
+    "/biguasim/auv0_id0/LocationSensor|geometry_msgs/msg/PoseWithCovarianceStamped|30",
+    "/biguasim/auv0_id0/RotationSensor|geometry_msgs/msg/Vector3Stamped|30",
+    "/biguasim/auv0_id0/VelocitySensor|geometry_msgs/msg/TwistWithCovarianceStamped|30",
+    "/biguasim/auv1_id0/DynamicsSensor/Odom|nav_msgs/msg/Odometry|30",
+    "/biguasim/auv1_id0/DynamicsSensor/IMU|sensor_msgs/msg/Imu|30",
+    "/biguasim/auv1_id0/ImagingSonar|biguasim_interfaces/msg/ImagingSonar|30",
 ]
 
 

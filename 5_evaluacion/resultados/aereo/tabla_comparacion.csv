@@ -1,0 +1,49 @@
+dominio,filtro,condicion,metrica,media,desv_std,n_corridas
+aereo,EKF 3D original,con_ruido,ATE RMSE 3D [m],130.6423650592097,0.0937823472962283,20
+aereo,EKF 3D original,con_ruido,RMSE XY [m],127.18226524164125,0.09297250129263557,20
+aereo,EKF 3D original,con_ruido,RMSE Z [m],29.867972532049883,0.057657055243452174,20
+aereo,EKF 3D original,con_ruido,Error final 3D [m],244.32321544807627,0.1528728970092309,20
+aereo,EKF 3D original,con_ruido,Error max 3D [m],244.32321544807627,0.1528728970092309,20
+aereo,EKF 3D original,con_ruido,Deriva XY [% dist],91.9227710400074,0.05824365888686634,20
+aereo,EKF 3D original,con_ruido,RMSE yaw [grados],108.36225196784021,0.0,20
+aereo,EKF 3D original,con_ruido,Costo [us/tick],31.705871632877113,0.3037356519907755,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,ATE RMSE 3D [m],0.09868193053142672,0.02827389360370931,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,RMSE XY [m],0.07944963225876459,0.026899167897503993,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,RMSE Z [m],0.05393958573942298,0.024336151370987248,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,Error final 3D [m],0.14234592689507658,0.050649321701768335,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,Error max 3D [m],0.17408319723996252,0.04525008157020485,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,Deriva XY [% dist],0.04168048339268975,0.016355762736642073,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,RMSE yaw [grados],0.18158261890895805,0.010802726255376652,20
+aereo,ESKF 3D adaptado (IMU+DVL+mag),con_ruido,Costo [us/tick],62.527994459455556,0.39053739677635474,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,ATE RMSE 3D [m],0.5303217081816534,0.024845012567328607,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,RMSE XY [m],0.5240856954624674,0.024922305368846362,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,RMSE Z [m],0.08096731723436908,0.003967979935728706,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,Error final 3D [m],0.4877424941582887,0.3095800621259979,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,Error max 3D [m],1.4914157789646982,0.2751341093048031,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,Deriva XY [% dist],0.18265814866134175,0.122598649165867,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,RMSE yaw [grados],0.19037414656412108,0.013181501298175882,20
+aereo,ESKF 3D adaptado aéreo (GPS),con_ruido,Costo [us/tick],65.30805186928788,0.8630565064587422,20
+aereo,EKF 3D original,sin_ruido,ATE RMSE 3D [m],130.6349730695171,,1
+aereo,EKF 3D original,sin_ruido,RMSE XY [m],127.16956894543367,,1
+aereo,EKF 3D original,sin_ruido,RMSE Z [m],29.88974611979918,,1
+aereo,EKF 3D original,sin_ruido,Error final 3D [m],244.30410018370554,,1
+aereo,EKF 3D original,sin_ruido,Error max 3D [m],244.30410018370554,,1
+aereo,EKF 3D original,sin_ruido,Deriva XY [% dist],91.91292943376463,,1
+aereo,EKF 3D original,sin_ruido,RMSE yaw [grados],108.36225196784021,,1
+aereo,EKF 3D original,sin_ruido,Costo [us/tick],31.172671621895567,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,ATE RMSE 3D [m],0.01131079968638619,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,RMSE XY [m],0.007825600054015287,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,RMSE Z [m],0.008166650068427681,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,Error final 3D [m],0.014652071848178894,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,Error max 3D [m],0.02349145010929254,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,Deriva XY [% dist],0.002645455082239117,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,RMSE yaw [grados],0.132914737526669,,1
+aereo,ESKF 3D adaptado (IMU+DVL+mag),sin_ruido,Costo [us/tick],62.39870067556776,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,ATE RMSE 3D [m],0.030016793853384696,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,RMSE XY [m],0.02999338110723407,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,RMSE Z [m],0.0011853282215521332,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,Error final 3D [m],0.01116508107285201,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,Error max 3D [m],0.07813872331261232,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,Deriva XY [% dist],0.004302160807634848,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,RMSE yaw [grados],0.133005973641122,,1
+aereo,ESKF 3D adaptado aéreo (GPS),sin_ruido,Costo [us/tick],64.46080135139857,,1
